@@ -1,0 +1,12 @@
+=== 내 수강신청 목록 ===
+101 C 3 A+~F
+110 Reading 1 P/F
+201 EngineeringBasic 3 A+~F
+205 Java 3 A+~F
+208 Project 3 P/F
+204 ProgramingStudio 2 A+~F
+
+=== 요약 정보 ===
+총 수강과목 수: 6개
+총 수강학점: 15학점
+평가방식별 수강학점 - A+~F: 11학점, P/F: 4학점
