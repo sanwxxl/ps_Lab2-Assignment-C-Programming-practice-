@@ -243,10 +243,23 @@ int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
 }
 
 void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
-
-
+	if(msize == 0){
+		printf("> 수강신청한 과목이 없습니다.\n");
+		return;
+	}
 	
-
+	int total_unit = 0;
+	
+	for(int i = 0; i < msize; i++){
+		for(int j = 0; j < csize; j++){
+			if(my[i] == c[j]->code){
+				printf("[%d] %s [credit %d - %s]\n", c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+				total_unit += c[j]->unit;
+				break;
+			}
+		}
+	}
+	printf("> 총 수강 과목: %d개, 총 수강 학점: %d학점\n", msize, total_unit);
 }
 
 void saveMyClass(int my[], int msize, struct st_class* c[], int csize){
