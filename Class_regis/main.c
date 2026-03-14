@@ -159,16 +159,26 @@ int addNewClass(struct st_class* c[], int csize){
 }
 
 void editClass(struct st_class* c[], int csize){
-	struct st_class* p;
+	struct st_class* p = NULL;
 	int code;
 	printf(">> Enter a code of class > ");
 	scanf("%d", &code);
 
-	
 	// You must complete this section.
-
-
+	// 과목 코드 검색 및 포인터 할당
+	for(int i = 0; i < csize; i++){
+		if(c[i]->code == code){
+			p = c[i];
+			break;
+		}
+	}
 	
+	// 과목 코드가 존재하지 않는 경우의 예외 처리
+	if(p == NULL){
+		printf("Error: 입력하신 과목 코드(%d)를 찾을 수 없습니다.\n", code);
+		return;
+	}
+
 	printf("> Current: [%d] %s [credits %d - %s]\n",p->code, p->name, p->unit, kname[p->grading-1]);
 	printf("> Enter new class name > ");
 	scanf("%s", p->name);
@@ -178,9 +188,7 @@ void editClass(struct st_class* c[], int csize){
 	scanf("%d", &(p->grading));
 
 	printf("> Modified.\n");
-
 }
-
 
 // You must make all these functions.
 
