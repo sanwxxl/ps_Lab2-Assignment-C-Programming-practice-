@@ -193,11 +193,53 @@ void editClass(struct st_class* c[], int csize){
 // You must make all these functions.
 
 int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
-
-
-
+	int code;
 	
-	return 0;
+	while(1){
+		printf(">> 수강신청할 과목 코드를 입력하세요 (종료는 0) > ");
+		scanf("%d", &code);
+		
+		if(code == 0) break;
+		
+		// 1. 교과목 목록에 존재하는 코드인지 검사
+		int found_index = -1;
+		for(int i = 0; i < csize; i++){
+			if(c[i]->code == code){
+				found_index = i;
+				break;
+			}
+		}
+		if(found_index == -1){
+			printf("Error: 존재하지 않는 과목 코드입니다.\n");
+			continue;
+		}
+		
+		// 2. 이미 수강신청한 과목인지 중복 검사
+		int is_duplicate = 0;
+		for(int i = 0; i < msize; i++){
+			if(my[i] == code){
+				is_duplicate = 1;
+				break;
+			}
+		}
+		if(is_duplicate){
+			printf("Error: 이미 수강신청이 완료된 과목입니다.\n");
+			continue;
+		}
+		
+		// 3. 배열 공간이 가득 찼는지 검사 (main에서 크기 10으로 선언됨)
+		if(msize >= 10){
+			printf("Error: 최대 수강 과목 수(10개)를 초과할 수 없습니다.\n");
+			break;
+		}
+		
+		// 수강신청 목록에 추가
+		my[msize] = code;
+		msize++;
+		printf("> [%d] %s 과목이 수강신청 되었습니다.\n", c[found_index]->code, c[found_index]->name);
+	}
+	
+	return msize; // 변경된 수강과목 개수 리턴
 }
 
 void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
