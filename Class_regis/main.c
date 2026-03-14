@@ -131,13 +131,22 @@ void findClasses(char* name, struct st_class* c[], int csize){
 
 // You must complete these functions.
 int addNewClass(struct st_class* c[], int csize){
-// Caution : Don't allow the duplicate class code.
-// You must complete this function.
+	// Caution : Don't allow the duplicate class code.
+	int code;
+	printf(">> code number > ");
+	scanf("%d", &code);
+	
+	// 중복 코드 검사
+	for(int i = 0; i < csize; i++){
+		if(c[i]->code == code){
+			printf("Error: 이미 등록된 과목 코드(%d)입니다. 추가할 수 없습니다.\n", code);
+			return csize; // 늘어나지 않은 원래 크기 리턴
+		}
+	}
 
 	struct st_class* p = (struct st_class*)malloc(sizeof(struct st_class));
+	p->code = code; // 위에서 입력받은 코드 할당
 
-	printf(">> code number > ");
-	scanf("%d", &(p->code));
 	printf(">> class name > ");
 	scanf("%s", p->name);
 	printf(">> credits > ");
