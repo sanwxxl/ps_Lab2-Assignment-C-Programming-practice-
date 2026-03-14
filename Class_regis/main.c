@@ -263,8 +263,34 @@ void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
 }
 
 void saveMyClass(int my[], int msize, struct st_class* c[], int csize){
-
-
-
+	FILE* file = fopen("my_classes.txt", "w");
+	if(file == NULL){
+		printf("Error: my_classes.txt 파일을 생성할 수 없습니다.\n");
+		return;
+	}
 	
+	int total_unit = 0;
+	int grade_unit = 0; // A+~F 학점 합산
+	int pf_unit = 0;    // P/F 학점 합산
+	
+	fprintf(file, "=== 내 수강신청 목록 ===\n");
+	for(int i = 0; i < msize; i++){
+		for(int j = 0; j < csize; j++){
+			if(my[i] == c[j]->code){
+				fprintf(file, "%d %s %d %s\n", c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+				
+				total_unit += c[j]->unit;
+				if(c[j]->grading == 1) grade_unit += c[j]->unit;
+				else pf_unit += c[j]->unit;
+				break;
+			}
+		}
+	}
+	
+	fprintf(file, "\n=== 요약 정보 ===\n");
+	fprintf(file, "총 수강과목 수: %d개\n", msize);
+	fprintf(file, "총 수강학점: %d학점\n", total_unit);
+	fprintf(file, "평가방식별 수강학점 - A+~F: %d학점, P/F: %d학점\n", grade_unit, pf_unit);
+	
+	fclose(file);
 }
